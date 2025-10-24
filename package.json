@@ -13,6 +13,7 @@
   "license": "ISC",
   "devDependencies": {
     "@biomejs/biome": "2.2.6",
+    "@fontsource-variable/noto-sans-sc": "^5.2.9",
     "@types/node": "^24.9.1",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
@@ -23,6 +24,7 @@
     "vite-tsconfig-paths": "^5.1.4"
   },
   "dependencies": {
+    "@radix-ui/react-avatar": "^1.1.10",
     "@radix-ui/react-slot": "^1.2.3",
     "@tailwindcss/vite": "^4.1.15",
     "@tanstack/react-router": "^1.133.22",

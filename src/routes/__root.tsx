@@ -5,6 +5,9 @@ import {
   Scripts,
 } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
+import { MainFooter } from '@/components/main-footer';
+import { MainHeader } from '@/components/main-header';
+import icon from '../assets/icon.svg';
 import appCss from '../main.css?url';
 
 export const Route = createRootRoute({
@@ -21,7 +24,10 @@ export const Route = createRootRoute({
         title: 'UMi游研社',
       },
     ],
-    links: [{ rel: 'stylesheet', href: appCss }],
+    links: [
+      { rel: 'stylesheet', href: appCss },
+      { rel: 'icon', href: icon },
+    ],
   }),
   component: RootComponent,
 });
@@ -36,12 +42,14 @@ function RootComponent() {
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="zh">
+    <html lang="zh" className="dark">
       <head>
         <HeadContent />
       </head>
-      <body className="bg-black">
+      <body>
+        <MainHeader />
         {children}
+        <MainFooter />
         <Scripts />
       </body>
     </html>
