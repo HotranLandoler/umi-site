@@ -5,8 +5,10 @@ import {
   Scripts,
 } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
+import { DarkModeProvider } from '@/components/dark-mode-provider';
 import { MainFooter } from '@/components/main-footer';
 import { MainHeader } from '@/components/main-header';
+import { getDarkModeServerFn } from '@/lib/dark-mode';
 import icon from '../assets/icon.svg';
 import appCss from '../main.css?url';
 
@@ -29,6 +31,7 @@ export const Route = createRootRoute({
       { rel: 'icon', href: icon },
     ],
   }),
+  loader: () => getDarkModeServerFn(),
   component: RootComponent,
 });
 
@@ -41,16 +44,20 @@ function RootComponent() {
 }
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
+  const darkMode = Route.useLoaderData();
+
   return (
-    <html lang="zh" className="dark">
+    <html lang="zh" className={darkMode}>
       <head>
         <HeadContent />
       </head>
       <body>
-        <MainHeader />
-        {children}
-        <MainFooter />
-        <Scripts />
+        <DarkModeProvider darkMode={darkMode}>
+          <MainHeader />
+          {children}
+          <MainFooter />
+          <Scripts />
+        </DarkModeProvider>
       </body>
     </html>
   );

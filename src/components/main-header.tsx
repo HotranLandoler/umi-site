@@ -1,3 +1,4 @@
+import { DarkModeToggle } from './dark-mode-toggle';
 import { Logo } from './logo';
 import { Button } from './ui/button';
 import { SearchBar } from './ui/search-bar';
@@ -11,6 +12,7 @@ export function MainHeader() {
         </div>
 
         <div className="flex gap-4">
+          <DarkModeToggle />
           <SearchBar />
           <Button>登录</Button>
         </div>
