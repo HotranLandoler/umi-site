@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight, Plus } from 'lucide-react';
 import { GameCard } from '@/components/game-card';
 import { PostCard } from '@/components/post-card';
@@ -22,7 +22,7 @@ function Home() {
 
 function Hero() {
   return (
-    <section className="text-center p-24">
+    <section className="text-center p-16">
       <div className="max-w-lg mx-auto">
         <header className="mb-8">
           <h1 className="text-4xl font-bold mb-4">UMi游研社</h1>
@@ -43,14 +43,19 @@ function Games() {
       <div className="main-container @container">
         <header className="flex gap-8 mb-4">
           <h2 className="text-2xl font-bold mb-4">游戏推荐</h2>
-          <Button>
-            <Plus />
-            推荐一款游戏！
-          </Button>
-          <Button variant="link">
-            全部推荐游戏
-            <ArrowRight />
-          </Button>
+          <Link to="/games/new">
+            <Button>
+              <Plus />
+              推荐一款游戏！
+            </Button>
+          </Link>
+
+          <Link to="/games">
+            <Button variant="link">
+              全部推荐游戏
+              <ArrowRight />
+            </Button>
+          </Link>
         </header>
 
         <ul className="grid grid-cols-3 gap-2 @xl:grid-cols-6">

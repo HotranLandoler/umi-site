@@ -126,10 +126,17 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground pt-24 min-h-screen flex flex-col;
   }
-}
+  main {
+    @apply flex-1;
+  }
 
-.main-container {
-  @apply max-w-3xl mx-auto;
+  .main-container {
+    @apply max-w-3xl mx-auto;
+  }
+  
+  .px-main{
+    @apply px-4;
+  }
 }

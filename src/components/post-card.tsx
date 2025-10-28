@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import type { Post } from '@/mock/mock-data';
 import { TagItem } from './tag-item';
-import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { AvatarName } from './user';
 
 interface Props {
   post: Post;
@@ -13,13 +13,7 @@ export function PostCard({ post }: Props) {
       <article className="rounded-md shadow-sm p-4 grid grid-cols-1 gap-2 @md:grid-cols-[4fr_2fr_1fr] @sm:gap-1">
         <h3 className="font-semibold">{post.title}</h3>
 
-        <div className="flex items-center gap-2">
-          <Avatar className="rounded-lg size-6">
-            <AvatarImage src={post.author.avatarUrl} alt="" />
-            <AvatarFallback>ER</AvatarFallback>
-          </Avatar>
-          <p className="text-sm text-gray-500">{post.author.name}</p>
-        </div>
+        <AvatarName author={post.author} />
 
         <div className="flex items-center gap-4 text-sm">
           <div className="flex items-center gap-2">

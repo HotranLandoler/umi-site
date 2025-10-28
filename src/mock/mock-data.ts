@@ -1,8 +1,10 @@
 export interface GameRecommendation {
   id: string;
   name: string;
-  description: string;
+  content: string;
   coverImageUrl: string;
+  author: Author;
+  createdAt: Date;
 }
 
 export interface Post {
@@ -34,8 +36,14 @@ export const GAMES: GameRecommendation[] = Array.from(
     return {
       id: index.toString(),
       name: `游戏${index}`,
-      description: `游戏${index}的描述`,
+      content: `游戏${index}的描述`,
       coverImageUrl: 'https://placehold.co/400',
+      author: {
+        id: '1',
+        name: '作者1',
+        avatarUrl: 'https://placehold.co/200',
+      },
+      createdAt: new Date(2025, 9, 1, 12, 0, 0),
     };
   },
 );

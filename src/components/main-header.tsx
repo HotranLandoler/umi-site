@@ -5,7 +5,7 @@ import { SearchBar } from './ui/search-bar';
 
 export function MainHeader() {
   return (
-    <header className="fixed top-0 w-full bg-background">
+    <header className="fixed top-0 w-full bg-background z-10">
       <div className="px-8 py-4 flex justify-between">
         <div className="flex items-center">
           <Logo />
