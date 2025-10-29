@@ -15,6 +15,7 @@ import { useForm } from '@tanstack/react-form';
 import { ClientOnly, createFileRoute } from '@tanstack/react-router';
 import React from 'react';
 import { z } from 'zod';
+import { Button } from '@/components/ui/button';
 import {
   Field,
   FieldError,
@@ -22,7 +23,6 @@ import {
   FieldLabel,
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { GameRecommendation } from '@/mock/mock-data';
 
 export const Route = createFileRoute('/games/new')({
   component: NewGame,
@@ -162,6 +162,10 @@ function NewGame() {
               }}
             </form.Field>
           </FieldGroup>
+
+          <Button className="max-w-48" type="submit">
+            发布
+          </Button>
         </form>
       </div>
     </main>
