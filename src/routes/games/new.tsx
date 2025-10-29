@@ -1,5 +1,19 @@
+import {
+  BoldItalicUnderlineToggles,
+  headingsPlugin,
+  linkPlugin,
+  listsPlugin,
+  MDXEditor,
+  type MDXEditorMethods,
+  markdownShortcutPlugin,
+  quotePlugin,
+  toolbarPlugin,
+  UndoRedo,
+} from '@mdxeditor/editor';
+// import '@mdxeditor/editor/style.css';
 import { useForm } from '@tanstack/react-form';
-import { createFileRoute } from '@tanstack/react-router';
+import { ClientOnly, createFileRoute } from '@tanstack/react-router';
+import React from 'react';
 import { z } from 'zod';
 import {
   Field,
@@ -37,6 +51,7 @@ function NewGame() {
       console.log(JSON.stringify(value));
     },
   });
+  const mdxEditor = React.useRef<MDXEditorMethods>(null);
 
   return (
     <main className="px-main">
@@ -93,6 +108,52 @@ function NewGame() {
                       onChange={(e) => field.handleChange(e.target.value)}
                       aria-invalid={isInvalid}
                     />
+                    {isInvalid && (
+                      <FieldError errors={field.state.meta.errors} />
+                    )}
+                  </Field>
+                );
+              }}
+            </form.Field>
+          </FieldGroup>
+
+          <FieldGroup>
+            <form.Field name="content">
+              {function ContentField(field) {
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid;
+                return (
+                  <Field data-invalid={isInvalid}>
+                    <FieldLabel htmlFor={field.name}>正文</FieldLabel>
+
+                    <ClientOnly fallback={<span>Loading</span>}>
+                      <MDXEditor
+                        ref={mdxEditor}
+                        contentEditableClassName="contentEditable prose dark:prose-invert"
+                        markdown={field.state.value}
+                        plugins={[
+                          headingsPlugin(),
+                          listsPlugin(),
+                          linkPlugin(),
+                          quotePlugin(),
+                          markdownShortcutPlugin(),
+                          toolbarPlugin({
+                            toolbarClassName: 'toolbar',
+                            toolbarContents: () => (
+                              <>
+                                <UndoRedo />
+                                <BoldItalicUnderlineToggles />
+                              </>
+                            ),
+                          }),
+                        ]}
+                        onChange={(content) => {
+                          console.log(content);
+                        }}
+                        aria-invalid={isInvalid}
+                      />
+                    </ClientOnly>
+
                     {isInvalid && (
                       <FieldError errors={field.state.meta.errors} />
                     )}

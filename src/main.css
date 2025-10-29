@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@plugin "@tailwindcss/typography";
 
 @import '@fontsource-variable/noto-sans-sc';
 
@@ -138,5 +139,25 @@
   
   .px-main{
     @apply px-4;
+  }
+}
+
+.mdxeditor {
+  @apply border-input placeholder:text-muted-foreground aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 field-sizing-content w-full rounded-md border bg-transparent p-3 text-base shadow-xs transition-[color,box-shadow] outline-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm;
+
+  &:has(.contentEditable:focus-visible) {
+    @apply border-ring ring-ring/50 ring-[3px];
+  }
+
+  .contentEditable {
+    @apply outline-none w-full focus-visible:border-ring focus-visible:ring-ring/50; 
+  }
+
+  .toolbar {
+    @apply flex items-center gap-2 border-b border-border bg-background/50 p-3 mb-4 shadow-xs;
+
+    & > div {
+      @apply flex items-center gap-2;
+    }
   }
 }
