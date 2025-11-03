@@ -9,7 +9,7 @@ interface Props {
 
 export function PostCard({ post }: Props) {
   return (
-    <Link to="/">
+    <Link to="/posts/$postId" params={{ postId: post.id }}>
       <article className="rounded-md shadow-sm p-4 grid grid-cols-1 gap-2 @md:grid-cols-[4fr_2fr_1fr] @sm:gap-1">
         <h3 className="font-semibold">{post.title}</h3>
 

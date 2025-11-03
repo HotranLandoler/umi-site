@@ -10,7 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PostsIndexRouteImport } from './routes/posts/index'
 import { Route as GamesIndexRouteImport } from './routes/games/index'
+import { Route as PostsNewRouteImport } from './routes/posts/new'
+import { Route as PostsPostIdRouteImport } from './routes/posts/$postId'
 import { Route as GamesNewRouteImport } from './routes/games/new'
 import { Route as GamesGameIdRouteImport } from './routes/games/$gameId'
 import { Route as GamesGameIdEditRouteImport } from './routes/games/$gameId.edit'
@@ -20,9 +23,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PostsIndexRoute = PostsIndexRouteImport.update({
+  id: '/posts/',
+  path: '/posts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GamesIndexRoute = GamesIndexRouteImport.update({
   id: '/games/',
   path: '/games/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostsNewRoute = PostsNewRouteImport.update({
+  id: '/posts/new',
+  path: '/posts/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostsPostIdRoute = PostsPostIdRouteImport.update({
+  id: '/posts/$postId',
+  path: '/posts/$postId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GamesNewRoute = GamesNewRouteImport.update({
@@ -45,14 +63,20 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/games/$gameId': typeof GamesGameIdRouteWithChildren
   '/games/new': typeof GamesNewRoute
+  '/posts/$postId': typeof PostsPostIdRoute
+  '/posts/new': typeof PostsNewRoute
   '/games': typeof GamesIndexRoute
+  '/posts': typeof PostsIndexRoute
   '/games/$gameId/edit': typeof GamesGameIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/games/$gameId': typeof GamesGameIdRouteWithChildren
   '/games/new': typeof GamesNewRoute
+  '/posts/$postId': typeof PostsPostIdRoute
+  '/posts/new': typeof PostsNewRoute
   '/games': typeof GamesIndexRoute
+  '/posts': typeof PostsIndexRoute
   '/games/$gameId/edit': typeof GamesGameIdEditRoute
 }
 export interface FileRoutesById {
@@ -60,7 +84,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/games/$gameId': typeof GamesGameIdRouteWithChildren
   '/games/new': typeof GamesNewRoute
+  '/posts/$postId': typeof PostsPostIdRoute
+  '/posts/new': typeof PostsNewRoute
   '/games/': typeof GamesIndexRoute
+  '/posts/': typeof PostsIndexRoute
   '/games/$gameId/edit': typeof GamesGameIdEditRoute
 }
 export interface FileRouteTypes {
@@ -69,16 +96,30 @@ export interface FileRouteTypes {
     | '/'
     | '/games/$gameId'
     | '/games/new'
+    | '/posts/$postId'
+    | '/posts/new'
     | '/games'
+    | '/posts'
     | '/games/$gameId/edit'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/games/$gameId' | '/games/new' | '/games' | '/games/$gameId/edit'
+  to:
+    | '/'
+    | '/games/$gameId'
+    | '/games/new'
+    | '/posts/$postId'
+    | '/posts/new'
+    | '/games'
+    | '/posts'
+    | '/games/$gameId/edit'
   id:
     | '__root__'
     | '/'
     | '/games/$gameId'
     | '/games/new'
+    | '/posts/$postId'
+    | '/posts/new'
     | '/games/'
+    | '/posts/'
     | '/games/$gameId/edit'
   fileRoutesById: FileRoutesById
 }
@@ -86,7 +127,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   GamesGameIdRoute: typeof GamesGameIdRouteWithChildren
   GamesNewRoute: typeof GamesNewRoute
+  PostsPostIdRoute: typeof PostsPostIdRoute
+  PostsNewRoute: typeof PostsNewRoute
   GamesIndexRoute: typeof GamesIndexRoute
+  PostsIndexRoute: typeof PostsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -98,11 +142,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/posts/': {
+      id: '/posts/'
+      path: '/posts'
+      fullPath: '/posts'
+      preLoaderRoute: typeof PostsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/games/': {
       id: '/games/'
       path: '/games'
       fullPath: '/games'
       preLoaderRoute: typeof GamesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/posts/new': {
+      id: '/posts/new'
+      path: '/posts/new'
+      fullPath: '/posts/new'
+      preLoaderRoute: typeof PostsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/posts/$postId': {
+      id: '/posts/$postId'
+      path: '/posts/$postId'
+      fullPath: '/posts/$postId'
+      preLoaderRoute: typeof PostsPostIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/games/new': {
@@ -145,7 +210,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   GamesGameIdRoute: GamesGameIdRouteWithChildren,
   GamesNewRoute: GamesNewRoute,
+  PostsPostIdRoute: PostsPostIdRoute,
+  PostsNewRoute: PostsNewRoute,
   GamesIndexRoute: GamesIndexRoute,
+  PostsIndexRoute: PostsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

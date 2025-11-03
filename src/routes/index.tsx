@@ -14,7 +14,7 @@ function Home() {
   return (
     <main>
       <Hero />
-      <Games />
+      {/* <Games /> */}
       <Posts />
     </main>
   );
@@ -76,14 +76,19 @@ function Posts() {
       <div className="main-container @container">
         <header className="flex gap-8 mb-4">
           <h2 className="text-2xl font-bold mb-4">UMi知识库</h2>
-          <Button>
-            <Plus />
-            发表一篇文章！
-          </Button>
-          <Button variant="link">
-            全部文章
-            <ArrowRight />
-          </Button>
+          <Link to="/posts/new">
+            <Button>
+              <Plus />
+              发表一篇文章！
+            </Button>
+          </Link>
+
+          <Link to="/posts">
+            <Button variant="link">
+              全部文章
+              <ArrowRight />
+            </Button>
+          </Link>
         </header>
 
         <ol className="flex flex-col gap-2">

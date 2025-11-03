@@ -136,6 +136,10 @@
   .main-container {
     @apply max-w-3xl mx-auto;
   }
+
+  .small-container {
+    @apply max-w-xl mx-auto;
+  }
   
   .px-main{
     @apply px-4;

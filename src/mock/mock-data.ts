@@ -21,7 +21,7 @@ export interface Post {
 
 export interface Tag {
   id: string;
-  name: string;
+  label: string;
 }
 
 export interface Author {
@@ -59,19 +59,19 @@ export const POSTS: Post[] = Array.from(
       tags: [
         {
           id: '1',
-          name: '标签1',
+          label: '标签1',
         },
         {
           id: '2',
-          name: '标签2',
+          label: '标签2',
         },
         {
           id: '3',
-          name: '标签3',
+          label: '标签3',
         },
         {
           id: '4',
-          name: '标签4',
+          label: '标签4',
         },
       ],
       author: {
@@ -85,3 +85,22 @@ export const POSTS: Post[] = Array.from(
     };
   },
 );
+
+export const TAGS: Tag[] = [
+  {
+    id: '1',
+    label: '标签1',
+  },
+  {
+    id: '2',
+    label: '标签2',
+  },
+  {
+    id: '3',
+    label: '标签3',
+  },
+  {
+    id: '4',
+    label: '标签4',
+  },
+];
